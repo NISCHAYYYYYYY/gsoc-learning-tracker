@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>GSoC Learning Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="GSoC Tracker home">
+        <span class="brand-mark"><i class="fa-solid fa-code"></i></span>
+        <span><strong>gsoc<span class="brand-dot">.</span>track</strong><small>LEARNING WORKSPACE</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <button class="nav-link active" data-view="dashboard"><i class="fa-solid fa-grid-2"></i> Dashboard</button>
+        <button class="nav-link" data-view="modules"><i class="fa-solid fa-book-open"></i> Learning modules</button>
+        <button class="nav-link" data-view="tasks"><i class="fa-solid fa-list-check"></i> Task manager <span class="nav-count" id="taskNavCount">0</span></button>
+        <button class="nav-link" data-view="prs"><i class="fa-brands fa-github"></i> PR tracker</button>
+        <button class="nav-link" data-view="notes"><i class="fa-regular fa-note-sticky"></i> Study notes</button>
+        <button class="nav-link" data-view="resources"><i class="fa-solid fa-compass"></i> Resources</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-icon"><i class="fa-solid fa-lightbulb"></i></span>
+          <strong>Small steps add up.</strong>
+          <p>Consistency beats intensity. Keep showing up.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">ST</div>
+          <div><strong>My workspace</strong><small>GSoC preparation</small></div>
+          <i class="fa-solid fa-ellipsis"></i>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+        <div class="breadcrumb"><span>Workspace</span><i class="fa-solid fa-chevron-right"></i><strong id="crumb">Dashboard</strong></div>
+        <div class="top-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme"><i class="fa-regular fa-moon"></i></button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="live-dot"></span> YOUR PREPARATION, IN ONE PLACE</div>
+            <h1>Good work starts with <span class="gradient-text">a plan.</span></h1>
+            <p class="subheading">Keep your learning organised and make every contribution count.</p>
+          </div>
+          <button class="primary-btn" data-go="tasks"><i class="fa-solid fa-plus"></i> Add a task</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Learning progress</span><span class="stat-icon purple"><i class="fa-solid fa-chart-line"></i></span></div><div class="stat-value" id="overallStat">0%</div><div class="progress-track"><span id="overallBar" style="width:0%"></span></div><small id="overallCaption">Across all modules</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Modules completed</span><span class="stat-icon blue"><i class="fa-solid fa-graduation-cap"></i></span></div><div class="stat-value" id="completedStat">0<span class="stat-total"> / 8</span></div><small class="muted">Keep moving forward</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Pending tasks</span><span class="stat-icon orange"><i class="fa-solid fa-list-check"></i></span></div><div class="stat-value" id="pendingStat">0</div><small class="muted">Things to work on next</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Merged pull requests</span><span class="stat-icon green"><i class="fa-brands fa-github"></i></span></div><div class="stat-value" id="mergedStat">0</div><small class="muted" id="prCaption">0 total PRs tracked</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel progress-panel">
+            <div class="panel-heading"><div><h2>Learning roadmap</h2><p>Your progress across core topics</p></div><button class="text-btn" data-go="modules">View all <i class="fa-solid fa-arrow-right"></i></button></div>
+            <div id="roadmapPreview" class="roadmap-preview"></div>
+          </article>
+          <article class="panel focus-panel">
+            <div class="panel-heading"><div><h2>Up next</h2><p>Your nearest deadlines</p></div><span class="subtle-icon"><i class="fa-regular fa-calendar"></i></span></div>
+            <div id="upNext"></div>
+            <button class="secondary-btn full-btn" data-go="tasks">Open task manager</button>
+          </article>
+        </div>
+        <article class="panel activity-panel">
+          <div class="panel-heading"><div><h2>Recent activity</h2><p>A quick look at your workspace</p></div><span class="activity-pill"><span class="live-dot"></span> LIVE OVERVIEW</span></div>
+          <div id="recentActivity" class="activity-list"></div>
+        </article>
+      </section>
+
+      <section class="view" id="view-modules">
+        <div class="page-heading"><div><div class="eyebrow">YOUR LEARNING PATH</div><h1>Learning modules</h1><p class="subheading">Break big goals into manageable topics. Update progress as you learn.</p></div><div class="heading-chip"><i class="fa-solid fa-layer-group"></i> <span id="moduleCount">8 modules</span></div></div>
+        <div class="module-summary panel"><div><span class="summary-label">ROADMAP COMPLETION</span><strong id="moduleProgressText">0%</strong></div><div class="large-progress"><span id="moduleProgressBar"></span></div><small id="moduleSummaryCaption">0 of 8 modules completed</small></div>
+        <div class="module-grid" id="moduleGrid"></div>
+      </section>
+
+      <section class="view" id="view-tasks">
+        <div class="page-heading"><div><div class="eyebrow">STAY ON TRACK</div><h1>Task manager</h1><p class="subheading">Turn your learning goals into clear next steps.</p></div><button class="primary-btn" id="addTaskBtn"><i class="fa-solid fa-plus"></i> New task</button></div>
+        <div class="filter-row"><div class="filter-tabs" id="taskFilters"><button class="filter-tab active" data-filter="all">All tasks</button><button class="filter-tab" data-filter="pending">Pending</button><button class="filter-tab" data-filter="done">Completed</button></div><span class="result-count" id="taskResultCount"></span></div>
+        <div class="panel table-panel"><div class="task-list" id="taskList"></div></div>
+      </section>
+
+      <section class="view" id="view-prs">
+        <div class="page-heading"><div><div class="eyebrow">BUILD IN PUBLIC</div><h1>Pull request tracker</h1><p class="subheading">Keep a record of your open-source contributions and practice PRs.</p></div><button class="primary-btn" id="addPrBtn"><i class="fa-solid fa-plus"></i> Add pull request</button></div>
+        <div class="stats-grid compact-stats"><article class="stat-card"><div class="stat-top"><span>Total PRs</span><span class="stat-icon purple"><i class="fa-brands fa-github"></i></span></div><div class="stat-value" id="prTotal">0</div><small class="muted">Tracked contributions</small></article><article class="stat-card"><div class="stat-top"><span>Merged</span><span class="stat-icon green"><i class="fa-solid fa-check"></i></span></div><div class="stat-value" id="prMerged">0</div><small class="muted">Successfully merged</small></article><article class="stat-card"><div class="stat-top"><span>Open</span><span class="stat-icon blue"><i class="fa-regular fa-folder-open"></i></span></div><div class="stat-value" id="prOpen">0</div><small class="muted">Awaiting review</small></article></div>
+        <div class="panel table-panel"><div class="panel-heading"><div><h2>Your contributions</h2><p>Links open directly on GitHub</p></div></div><div id="prList"></div></div>
+      </section>
+
+      <section class="view" id="view-notes">
+        <div class="page-heading"><div><div class="eyebrow">SAVE WHAT YOU LEARN</div><h1>Study notes</h1><p class="subheading">Keep useful explanations, commands and ideas close at hand.</p></div><button class="primary-btn" id="addNoteBtn"><i class="fa-solid fa-plus"></i> New note</button></div>
+        <div class="notes-grid" id="notesGrid"></div>
+      </section>
+
+      <section class="view" id="view-resources">
+        <div class="page-heading"><div><div class="eyebrow">KEEP EXPLORING</div><h1>Learning resources</h1><p class="subheading">A few trusted starting points for your GSoC preparation.</p></div></div>
+        <div class="resource-grid">
+          <a class="resource-card" href="https://summerofcode.withgoogle.com/" target="_blank" rel="noopener"><span class="resource-icon purple"><i class="fa-brands fa-google"></i></span><div><span class="resource-type">PROGRAM OVERVIEW</span><h3>Google Summer of Code</h3><p>Understand the program, timeline and contributor journey.</p></div><i class="fa-solid fa-arrow-up-right-from-square external"></i></a>
+          <a class="resource-card" href="https://docs.python.org/3/" target="_blank" rel="noopener"><span class="resource-icon blue"><i class="fa-brands fa-python"></i></span><div><span class="resource-type">DOCUMENTATION</span><h3>Python Documentation</h3><p>Official language tutorial, library reference and guides.</p></div><i class="fa-solid fa-arrow-up-right-from-square external"></i></a>
+          <a class="resource-card" href="https://docs.github.com/en" target="_blank" rel="noopener"><span class="resource-icon green"><i class="fa-brands fa-github"></i></span><div><span class="resource-type">DOCUMENTATION</span><h3>GitHub Docs</h3><p>Learn repositories, branches, issues and pull requests.</p></div><i class="fa-solid fa-arrow-up-right-from-square external"></i></a>
+          <a class="resource-card" href="https://git-scm.com/doc" target="_blank" rel="noopener"><span class="resource-icon orange"><i class="fa-brands fa-git-alt"></i></span><div><span class="resource-type">DOCUMENTATION</span><h3>Git Documentation</h3><p>Explore Git concepts and commands from the source.</p></div><i class="fa-solid fa-arrow-up-right-from-square external"></i></a>
+          <a class="resource-card" href="https://developer.mozilla.org/" target="_blank" rel="noopener"><span class="resource-icon pink"><i class="fa-brands fa-firefox-browser"></i></span><div><span class="resource-type">WEB DEVELOPMENT</span><h3>MDN Web Docs</h3><p>Clear references for HTML, CSS and JavaScript.</p></div><i class="fa-solid fa-arrow-up-right-from-square external"></i></a>
+          <a class="resource-card" href="https://www.sqlite.org/docs.html" target="_blank" rel="noopener"><span class="resource-icon teal"><i class="fa-solid fa-database"></i></span><div><span class="resource-type">DATABASES</span><h3>SQLite Documentation</h3><p>Learn SQL and the lightweight SQLite database engine.</p></div><i class="fa-solid fa-arrow-up-right-from-square external"></i></a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><div class="eyebrow">WORKSPACE UPDATE</div><h2 id="modalTitle">Add item</h2></div><button class="icon-btn" id="closeModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="itemForm"><div id="modalFields"></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn"><i class="fa-solid fa-check"></i> Save changes</button></div></form>
+    </div>
+  </div>
+  <div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i><span>Saved</span></div>
+  <script src="script.js"></script>
+</body>
+</html>
