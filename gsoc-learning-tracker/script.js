@@ -105,4 +105,19 @@ $("#menuToggle").onclick=()=>$("#sidebar").classList.toggle("open");
 $("#themeToggle").onclick=()=>{document.body.classList.toggle("light");const light=document.body.classList.contains("light");$("#themeToggle").innerHTML=light?'<i class="fa-regular fa-sun"></i>':'<i class="fa-regular fa-moon"></i>';localStorage.setItem("gsocTheme",light?"light":"dark")};
 if(localStorage.getItem("gsocTheme")==="light"){document.body.classList.add("light");$("#themeToggle").innerHTML='<i class="fa-regular fa-sun"></i>'}
 $("#todayLabel").textContent=new Date().toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+
+$("#exportDataBtn").addEventListener("click",()=>{
+  const backup={...data,exportedAt:new Date().toISOString()};
+  const file=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(file);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="gsoc-learning-tracker-backup.json";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  notify("Workspace data exported");
+});
+
 render();
