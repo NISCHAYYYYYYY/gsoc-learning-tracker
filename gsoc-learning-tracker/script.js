@@ -28,7 +28,7 @@ const defaultData = {
 };
 function futureDate(days){const d=new Date();d.setDate(d.getDate()+days);return d.toISOString().slice(0,10)}
 function loadData(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));if(saved)return {...defaultData,...saved}}catch(e){console.warn("Could not load saved tracker data",e)}return structuredClone(defaultData)}
-let data=loadData(),taskFilter="all",editing=null,toastTimer;
+let data=loadData(),taskFilter="all",moduleQuery="",moduleStatus="all",editing=null,toastTimer;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const save=()=>localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
 const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -48,7 +48,14 @@ function renderDashboard(){
 }
 function renderModules(){
  const done=data.modules.filter(m=>m.progress>=100).length;$("#moduleCount").textContent=data.modules.length+" modules";$("#moduleProgressText").textContent=average()+"%";$("#moduleProgressBar").style.width=average()+"%";$("#moduleSummaryCaption").textContent=done+" of "+data.modules.length+" modules completed";
- $("#moduleGrid").innerHTML=data.modules.map(m=>`<article class="module-card"><div class="module-card-top"><span class="module-symbol"><i class="${escapeHTML(m.icon)}"></i></span><span class="status ${m.progress>=100?"done":m.progress>0?"progress":""}">${m.progress>=100?"Completed":m.progress>0?"In progress":"Not started"}</span></div><h3>${escapeHTML(m.name)}</h3><p>${escapeHTML(m.desc)}</p><div class="progress-track"><span style="width:${m.progress}%"></span></div><div class="module-card-bottom"><small>${m.progress}% complete</small><div class="module-controls"><button class="tiny-btn" data-module="${m.id}" data-step="-10" aria-label="Decrease progress">−</button><button class="tiny-btn" data-module="${m.id}" data-step="10">+ 10%</button><button class="tiny-btn" data-module="${m.id}" data-step="100">Done</button></div></div></article>`).join("");
+ const query=moduleQuery.trim().toLowerCase();
+ const filtered=data.modules.filter(m=>{
+  const matchesText=!query||m.name.toLowerCase().includes(query)||m.desc.toLowerCase().includes(query);
+  const status=m.progress>=100?"completed":m.progress>0?"in-progress":"not-started";
+  return matchesText&&(moduleStatus==="all"||status===moduleStatus);
+ });
+ $("#moduleResultCount").textContent=filtered.length+" of "+data.modules.length+" modules";
+ $("#moduleGrid").innerHTML=filtered.length?filtered.map(m=>`<article class="module-card"><div class="module-card-top"><span class="module-symbol"><i class="${escapeHTML(m.icon)}"></i></span><span class="status ${m.progress>=100?"done":m.progress>0?"progress":""}">${m.progress>=100?"Completed":m.progress>0?"In progress":"Not started"}</span></div><h3>${escapeHTML(m.name)}</h3><p>${escapeHTML(m.desc)}</p><div class="progress-track"><span style="width:${m.progress}%"></span></div><div class="module-card-bottom"><small>${m.progress}% complete</small><div class="module-controls"><button class="tiny-btn" data-module="${m.id}" data-step="-10" aria-label="Decrease progress">−</button><button class="tiny-btn" data-module="${m.id}" data-step="10">+ 10%</button><button class="tiny-btn" data-module="${m.id}" data-step="100">Done</button></div></div></article>`).join(""):`<div class="empty-state module-empty"><strong>No matching modules</strong><p>Try a different search term or progress filter.</p></div>`;
 }
 function renderTasks(){
  const filtered=data.tasks.filter(t=>taskFilter==="all"||(taskFilter==="pending"?!t.done:t.done)).sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999"));
@@ -91,7 +98,9 @@ document.addEventListener("click",e=>{
  const delNote=e.target.closest("[data-delete-note]");if(delNote&&confirm("Delete this note?")){data.notes=data.notes.filter(x=>x.id!=delNote.dataset.deleteNote);save();render();notify("Note deleted")}
 });
 document.addEventListener("change",e=>{if(e.target.matches("[data-task-check]")){const t=data.tasks.find(x=>x.id==e.target.dataset.taskCheck);if(t){t.done=e.target.checked;save();render();notify(t.done?"Task completed":"Task reopened")}}});
-$("#taskFilters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;taskFilter=b.dataset.filter;$$(".filter-tab").forEach(x=>x.classList.toggle("active",x===b));renderTasks()});
+$("#taskFilters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;taskFilter=b.dataset.filter;$(".filter-tab").forEach(x=>x.classList.toggle("active",x===b));renderTasks()});
+$("#moduleSearch").addEventListener("input",e=>{moduleQuery=e.target.value;renderModules()});
+$("#moduleStatusFilter").addEventListener("change",e=>{moduleStatus=e.target.value;renderModules()});
 $("#menuToggle").onclick=()=>$("#sidebar").classList.toggle("open");
 $("#themeToggle").onclick=()=>{document.body.classList.toggle("light");const light=document.body.classList.contains("light");$("#themeToggle").innerHTML=light?'<i class="fa-regular fa-sun"></i>':'<i class="fa-regular fa-moon"></i>';localStorage.setItem("gsocTheme",light?"light":"dark")};
 if(localStorage.getItem("gsocTheme")==="light"){document.body.classList.add("light");$("#themeToggle").innerHTML='<i class="fa-regular fa-sun"></i>'}
