@@ -5,3 +5,7 @@
 
 /* Learning module search and status filters */
 .module-tools{display:flex;align-items:center;gap:10px;margin:0 0 16px;flex-wrap:wrap}.module-search{display:flex;align-items:center;gap:9px;flex:1;min-width:210px;max-width:420px;padding:0 12px;height:39px;background:var(--panel);border:1px solid var(--border);border-radius:9px;color:var(--muted2)}.module-search:focus-within{border-color:var(--purple)}.module-search input{width:100%;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:11px}.module-search input::placeholder{color:var(--muted2)}.module-filter-label{font-size:10px;color:var(--muted)}.module-status-filter{height:39px;padding:0 30px 0 11px;border:1px solid var(--border);border-radius:9px;background:var(--panel);color:var(--text);font:inherit;font-size:11px}.module-empty{grid-column:1/-1}
+
+/* Dashboard export action layout */
+.dashboard-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+@media(max-width:560px){.dashboard-actions{width:100%}.dashboard-actions button{flex:1;justify-content:center}}
